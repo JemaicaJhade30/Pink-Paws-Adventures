@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pink Paws Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="game-container">
+      <h1>🌸Pink Paws Adventure🌸</h1>
+
+      <!-- UI (hidden at start) -->
+      <div id="ui" class="hud">
+        Score: <span id="score">0</span> |
+        Lives: <span id="lives">3</span> |
+        Adventure: <span id="adventureDisplay">1</span> |
+        Character: <span id="character">Panda</span>
+      </div>
+
+      <!-- Start screen -->
+      <div id="startScreen" class="card">
+        <h2>Welcome to Pink Paws Adventure! 💖</h2>
+        
+        <div class="adventure-select">
+          <p>Choose your adventure:</p>
+          <div class="adventure-options">
+            <button class="adventure-option selected" data-adventure="1">🌲 Adventure 1</button>
+            <button class="adventure-option" data-adventure="2">🌳 Adventure 2</button>
+            <button class="adventure-option" data-adventure="3">🗺️ Adventure 3</button>
+          </div>
+        </div>
+
+        <div class="character-select">
+          <p>Choose your cute friend:</p>
+          <div class="character-options">
+            <button class="character-option selected" data-index="0">🐼 Panda</button>
+            <button class="character-option" data-index="1">🐱 Cat</button>
+            <button class="character-option" data-index="2">🐶 Dog</button>
+            <button class="character-option" data-index="3">🐰 Rabbit</button>
+          </div>
+        </div>
+
+        <button id="startBtn">Start Game</button>
+      </div>
+
+      <!-- Game canvas -->
+      <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+      <!-- Touch controls (for touchscreen) – shown when game is running -->
+      <div id="touchControls" class="touch-controls" aria-label="Game controls" style="display: none;">
+        <button type="button" class="touch-btn touch-left" id="touchLeft" aria-label="Move left">←</button>
+        <button type="button" class="touch-btn touch-right" id="touchRight" aria-label="Move right">→</button>
+        <button type="button" class="touch-btn touch-jump" id="touchJump" aria-label="Jump / Move up">↑</button>
+        <button type="button" class="touch-btn touch-down" id="touchDown" aria-label="Move down">↓</button>
+      </div>
+
+      <!-- Game over screen -->
+      <div id="gameOverScreen" class="card game-over">
+        <h2>Game Over 💔</h2>
+        <p>You failed 3 times. Want to try again?</p>
+        <button id="playAgainBtn">Play Again</button>
+      </div>
+
+      <!-- Win screen -->
+      <div id="winScreen" class="card game-over">
+        <h2>You Win! 🏆</h2>
+        <p>You collected 5 hearts and escaped the maze!</p>
+        <button id="winOkBtn">Back to menu</button>
+      </div>
+
+      <!-- Maze warning (needs 5 hearts) -->
+      <div id="mazeWarning" class="card game-over maze-warning">
+        <h2>Need more hearts 💖</h2>
+        <p>Collect 5 hearts before reaching the finish!</p>
+      </div>
+    </div>
+
+    <div class="footer-nav">
+      <div class="footer-title">How to play</div>
+      <div class="footer-keys">
+        ← / A: move left &nbsp;·&nbsp;
+        → / D: move right &nbsp;·&nbsp;
+        ↑ / W: jump &nbsp;·&nbsp;
+        <span class="touch-footer">📱 Touch: use on-screen buttons</span>
+      </div>
+      <div class="footer-credit">
+        Created by Jemaica Jhade
+      </div>
+    </div>
+  </div>
+
+<script src="game.js"></script>
+</body>
+</html>
